@@ -1,0 +1,191 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Random central planes can miss nonconvexity},pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title[Random central planes can miss nonconvexity]{Random central planes can miss nonconvexity}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\subjclass[2020]{52A20, 52A22, 68Q87}
+\keywords{Testing convexity, random sections, symmetric difference, high-dimensional geometry}
+\begin{document}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{abstract}
+I disprove the central-plane conjecture of Rademacher and Vempala. For an explicit family of centrally symmetric compact sets, the probability that the section in the span of two independent uniform points is nonconvex decays exponentially with dimension, while the minimum relative symmetric-difference distance from a convex set tends to one half. The example is a narrow-waisted quadratic tube. Nearly orthogonal sample directions make its defining form positive on most sampled planes, while axial fibers at larger radii have two components separated by a long gap. I also obtain the exact exponential rate for one member of the family. Any tester that rejects only upon finding a nonconvex sampled central section requires exponentially many trials for a fixed positive detection probability on this family.
+\end{abstract}
+\maketitle
+
+\section{The central-plane question}
+A natural way to test a high-dimensional set for convexity is to look at lower-dimensional sections. Rademacher and Vempala proposed testing full two-dimensional sections through the centroid, sampled by choosing two independent uniform points \cite[\S5]{RV04}. Their conjecture, also recorded in the 2007 AIM problem list \cite[Problem~2]{AIM07}, asserts that a compact set \(S\subset\mathbb R^n\) with centroid zero is \(O(n\epsilon)\)-close to convex if \(S\cap\operatorname{span}(x,y)\) is convex with probability greater than \(1-\epsilon\). Distance in that statement is the Lebesgue volume of symmetric difference relative to \(\vol(S)\).
+
+Blais and Bommireddi \cite{BB20} proved exponential lower bounds for tests based on segments and finite convex hulls using two truncated cones meeting at a narrow waist. I replace the piecewise-linear radius profile of that construction by a smooth quadratic inequality. Its restriction to most sampled central planes is positive definite, so it gives a convex \emph{whole section} and refutes the original two-sample conjecture. The 2020 paper paraphrases the plane question using three points. Here I use the precise two-sample linear span in \cite{RV04,AIM07}.
+
+For a measurable \(S\) of positive finite volume put
+\[
+  \Delta(S)=\inf_{C\ {\rm convex}}
+                \frac{\vol(S\mathbin{\triangle}C)}{\vol(S)}.
+\]
+The infimum runs over all measurable convex sets, including the empty set. In particular, the lower bound applies to the compact convex bodies of the conjecture.
+
+\begin{theorem}\label{thm:main}
+Fix \(0<\lambda\le1/8\) and an integer \(m\ge2\), and set
+\[
+ S_{m,\lambda}
+  =\{(t,z)\in\mathbb R\times\mathbb R^m:\ |t|\le1,\ 
+           \|z\|^2-\lambda t^2\le1\}.
+\]
+It is compact, connected, of positive volume, and has centroid zero. For independent uniform \(x,y\) in \(S_{m,\lambda}\),
+\begin{align}
+  \Prb(S_{m,\lambda}\cap\operatorname{span}(x,y)\text{ is not convex})
+      &\le 2(3/4)^m+2(4/5)^{(m-1)/2}, \label{eq:prob}\\
+  \Delta(S_{m,\lambda})
+      &\ge\frac12-2\left(\frac{1+\lambda/9}{1+9\lambda/16}\right)^{m/2}.
+      \label{eq:dist}
+\end{align}
+For each fixed \(\lambda\in(0,1/8]\), the product of \(n=m+1\) and the right side of \eqref{eq:prob} tends to zero, whereas \(\Delta(S_{m,\lambda})\to1/2\).
+\end{theorem}
+
+For example, with \(\lambda=1/8\) and \(m=500\), the nonconvex-section probability is less than \(2\cdot10^{-24}\), while the distance from convexity is greater than \(0.499997\). Since twice the right side of \eqref{eq:prob} is a valid choice of \(\epsilon\) for all large \(m\), the theorem contradicts every dimension-independent constant in the proposed \(O(n\epsilon)\) estimate.
+
+\section{Why typical central sections are convex}
+The set is closed and bounded, and contains a neighborhood of the origin. At each fixed \(t\) the section in the \(z\) coordinates is a ball. Every point can therefore be joined to \((t,0)\) along a segment in the set, and the entire axis segment is contained in the set. Thus the set is connected. Central symmetry makes its centroid zero. Its nonconvexity is visible by holding \(z\) fixed with \(1<\|z\|^2<1+\lambda\): the points at \(t=-1\) and \(t=1\) are present but their midpoint is absent. Figure~\ref{fig:tube} shows this geometry in a two-dimensional coordinate section.
+
+\input{tube-figure.tex}
+
+For the sampled plane write \(x=(t,z)\), \(y=(s,w)\), and let \(Q(t,z)=\|z\|^2-\lambda t^2\). Suppose
+\[
+  \|z\|,\|w\|\ge3/4,\qquad
+  |\langle z,w\rangle|\le\tfrac12\|z\|\|w\|.
+\]
+For \(u=|a|\|z\|\), \(v=|b|\|w\|\), and arbitrary real \(a,b\),
+\[
+ \|az+bw\|^2\ge u^2+v^2-uv\ge\tfrac12(u^2+v^2)
+      \ge\tfrac{9}{32}(a^2+b^2).
+\]
+Since \(|t|,|s|\le1\), \((at+bs)^2\le2(a^2+b^2)\). With \(\lambda\le1/8\) it follows that
+\[
+   Q(ax+by)\ge \bigl(\tfrac{9}{32}-2\lambda\bigr)(a^2+b^2)
+                \ge\tfrac1{32}(a^2+b^2).
+\]
+Thus the restriction of \(Q\) to the sampled span is positive definite on this event. Its sublevel set is convex, and intersecting it with the strip \(|t|\le1\) preserves convexity. This gives convexity of the entire sampled section.
+
+Conditional on \(t\), the variable \(z\) is uniform in the \(m\)-dimensional ball of radius \(\sqrt{1+\lambda t^2}\ge1\). Hence \(\Prb(\|z\|<3/4)\le(3/4)^m\), and similarly for \(w\). The directions of \(z,w\) are independent and uniform on the sphere, since conditional direction is uniform at every nonzero radius and every \(t\). The scalar product of these unit directions has the law of \(G_1/\sqrt{\sum_i G_i^2}\), where \(G_i\) are independent standard normal variables. The event in question is \(3G_1^2>\sum_{i=2}^mG_i^2\). Applying Markov's inequality and using the moment-generating formula \(\E e^{aG_i^2}=(1-2a)^{-1/2}\) for \(a<1/2\),
+\begin{align*}
+ \Prb\left(\frac{|G_1|}{\sqrt{\sum_i G_i^2}}>\tfrac12\right)
+ &\le \E\exp\left(\frac18\left(3G_1^2-\sum_{i=2}^m G_i^2\right)\right)\\
+ &= 2(4/5)^{(m-1)/2}.
+\end{align*}
+A union bound over the angular failure and the two radial failures proves \eqref{eq:prob}.
+
+\section{Why the set stays far from every convex set}
+Let \(z\) satisfy \(1+\lambda/9\le\|z\|^2\le1+\lambda\), and write
+\[
+  a(z)=\sqrt{(\|z\|^2-1)/\lambda}\in[1/3,1].
+\]
+The fiber of \(S_{m,\lambda}\) at \(z\) is
+\[
+       [-1,-a(z)]\cup[a(z),1].
+\]
+Any interval meeting at most one component omits at least \(1-a(z)\) length from the other. Any interval meeting both contains the entire separating gap, of length \(2a(z)\ge 1-a(z)\). In either case it has symmetric-difference length at least half the total fiber length. Endpoints do not change this argument.
+
+Write \(\kappa_m\) for the volume of the \(m\)-dimensional unit ball. The part with \(\|z\|^2<1+\lambda/9\) has volume at most \(2\kappa_m(1+\lambda/9)^{m/2}\), bounding its \(t\)-range by length two. On the other hand, on the two slabs \(3/4\le |t|\le1\), of combined length \(1/2\), the \(z\)-radius is at least \(\sqrt{1+9\lambda/16}\). Thus
+\[
+  \vol(S_{m,\lambda})\ge\tfrac12\kappa_m(1+9\lambda/16)^{m/2}.
+\]
+Applying the half-loss estimate to the other fibers and integrating gives
+\[
+ \frac{\vol(S_{m,\lambda}\mathbin{\triangle}C)}{\vol(S_{m,\lambda})}
+  \ge\tfrac12\left[1-4\left(\frac{1+\lambda/9}{1+9\lambda/16}\right)^{m/2}\right],
+\]
+uniformly over convex \(C\). This proves \eqref{eq:dist}. For \(\lambda=1/8\), the ratio inside the power is
+\((73/72)/(137/128)=1168/1233\). At \(m=500\), the claims in the example follow from the exact comparisons
+\[
+ 2(3/4)^{500}+2(4/5)^{249}<2\cdot10^{-24},
+ \qquad
+ \tfrac12-2(1168/1233)^{250}>\frac{499997}{10^6}.
+\]
+Taking the smaller integer exponent \(249\) only enlarges the probability bound.
+
+To see that the limiting distance equals \(1/2\), construct a convex subset that captures almost all of the positive half. Write \(r(t)=\sqrt{1+\lambda t^2}\), and let \(\ell(t)\) be its tangent at \(1\). Since \(r\) is convex and \(\ell\) is positive on \([0,1]\), the set \(C_m^+=\{(t,z):0\le t\le1,\ \|z\|\le\ell(t)\}\) is convex and contained in \(S_{m,\lambda}\). For \(h=m^{-2/3}\), the positive-side volume below \(1-h\), divided by the positive-side volume, is at most \(e^\lambda m\exp(-c_\lambda m h)\), where \(c_\lambda=\lambda/[2(1+\lambda)]>0\). Indeed, \((\log r)'(t)\ge c_\lambda\) on \([1-h,1]\) for large \(m\), so \(r(1-h)^m\le r(1)^m e^{-c_\lambda m h}\). Since \((\log r)'(t)\le\lambda\), the integral of \(r(t)^m\) over \([1-1/m,1]\) is at least \(m^{-1}r(1)^m e^{-\lambda}\). Dividing these bounds proves the claimed estimate. On \([1-h,1]\), Taylor's theorem and \(0\le r''\le\lambda\) give \(r-\ell\le\lambda h^2/2\). The lost volume fraction per slice is at most \(1-(\ell/r)^m\le m\lambda h^2/2=o(1)\). Therefore \(C_m^+\) captures \(1-o(1)\) of the positive-side volume, half the full volume up to \(o(1)\). The two halves have equal volume by symmetry. Consequently \(\vol(S_{m,\lambda}\setminus C_m^+)/\vol(S_{m,\lambda})\to1/2\), giving the matching upper bound and completing the theorem.
+
+\section{Exact exponential rate for the stated body}
+For the specific choice \(\lambda=1/8\) the probability has a precise exponential rate. To compute it, the section criterion needs both directions.
+
+Let \(P\) be any two-dimensional linear subspace, and recall that \(Q(t,z)=\|z\|^2-\lambda t^2\). If \(Q|_P\) is positive semidefinite, its unit sublevel set and hence \(S_{m,\lambda}\cap P\) are convex. Conversely, if \(Q|_P\) has a negative direction, some vector in \(P\) has first coordinate one and negative \(Q\). Choose a vector \(e\in P\) with first coordinate zero and \(Q(e)=1\). Subtracting from the negative vector its component along \(e\) with respect to the bilinear form of \(Q\) gives a vector \(f\) with first coordinate one, \(Q(f)<0\) and zero cross term with \(e\). In coordinates \(ue+vf\), the section is
+\[
+    |v|\le1,\qquad u^2-\gamma v^2\le1,\qquad \gamma=-Q(f)>0.
+\]
+The points \((\sqrt{1+\gamma},\pm1)\) are both in the section, but their midpoint is outside it. Thus convexity of a two-dimensional section is equivalent to positive semidefiniteness of the restricted quadratic form.
+
+For independent uniform \(x=(t,z),y=(s,w)\) in the tube, the transverse vectors \(z,w\) are linearly independent almost surely since their joint law has a density and \(m\ge2\). Write \(a=\|z\|^2,\ b=\|w\|^2,\ c=\langle z,w\rangle\) and \(D=ab-c^2\). On the feasible region
+\[
+  |t|,|s|\le1,\quad
+  a\le1+t^2/8,\quad b\le1+s^2/8,\quad a,b\ge0,\quad D>0,
+\]
+the density in the variables \(t,s,a,b,c\) is proportional to \(D^{(m-3)/2}\) for \(m\ge3\). To see this, take the length \(R=\|z\|\) of \(z\), and decompose \(w=u z/R+h\), with \(h\perp z\) of length \(H\). The radial volume factors are \(R^{m-1}H^{m-2}\,dR\,du\,dH\), up to a constant. In the change \(a=R^2,\ c=Ru,\ b=u^2+H^2\), the absolute reciprocal Jacobian is \(1/(4R^2H)\). Since \(D=R^2H^2\), the density follows. 
+
+Let \(G=\left(\begin{smallmatrix}a&c\\c&b\end{smallmatrix}\right)\), positive definite on this region. The section is nonconvex precisely when \(G-vv^{\mathsf T}/8\) is not positive semidefinite, where \(v=(t,s)^{\mathsf T}\). Conjugating by \(G^{-1/2}\) reduces the test to positive semidefiniteness of \(I-(G^{-1/2}v)(G^{-1/2}v)^{\mathsf T}/8\). Its smaller eigenvalue is \(1-v^{\mathsf T}G^{-1}v/8\). The equivalent scalar condition for nonconvexity is
+\[
+         D < (bt^2+as^2-2cts)/8.
+\]
+Thus on the bad region \(D\le\min(81/64-c^2,\,9/32+|c|/4)\le1/2\): the decreasing and increasing bounds meet at \(|c|=7/8\). The bound is approached inside the bad region by taking
+\[
+ t=s=1-\eta,\qquad
+ a=b=1+t^2/8-\eta,\qquad c=-1+t^2/8-\eta
+\]
+for small positive \(\eta\). The matrix \(G\) has eigenvalues \(2\) and \(t^2/4-2\eta\), both positive for sufficiently small \(\eta>0\). The latter corresponds to \((1,1)\) and becomes \(-2\eta\) in the restricted form. All feasibility and nonconvexity inequalities are strict at these points, so they have positive-volume neighborhoods in the integration region. The full region has supremum \(81/64\), approached with \(t,s\to1\), \(a,b\to9/8\) and \(c=0\).
+
+On either finite-volume region the \(m\)-th root of the integral of \(D^{(m-3)/2}\) tends to the square root of the corresponding supremum. The upper bound is immediate; for the lower bound take a fixed positive-volume neighborhood where \(D\) is within any prescribed tolerance of that supremum. The normalizing constants are identical for the two integrals (both use the same uniform product law). Dividing the two integrals gives
+\[
+ \lim_{m\to\infty}
+   \Prb(S_{m,1/8}\cap\operatorname{span}(x,y)\text{ is not convex})^{1/m}
+    =\frac{4\sqrt2}{9}.
+\]
+
+\section{What the counterexample rules out}
+For \(q\) trials using fresh independent uniform point pairs, the probability of observing a nonconvex central section is at most
+\[
+ q\bigl[2(3/4)^m+2(4/5)^{(m-1)/2}\bigr].
+\]
+A fixed positive rejection probability therefore requires exponentially many trials for this rejection rule. Other algorithms with access to samples or membership information can use different tests. Sample-based testing under Gaussian measure \cite{CFSS17} uses a different distance and sampling model.
+
+An UnsolvedMath research record \cite{Ulam} derives a determinant-weighted central-plane sampling law from the Blaschke--Petkantschin formula and proves a zero-error result for regular-closed sets. It leaves the quantitative conjecture unresolved.
+
+\section*{Reproducibility and scope}
+The file \texttt{CentralPlane.lean} builds with Lean 4.36.0. The declarations \texttt{centralGramMargin}, \texttt{intervalHalfLoss} check the scalar quadratic bound and an integer discrepancy interval; \texttt{sharperBadPlaneBound} and \texttt{fiberDistanceBound} check the dimension-501 numerical comparisons. The real-vector argument, volume integration, Gaussian estimate and exact exponential rate are proved in the manuscript. The Python checker reproduces the numerical comparisons, scalar examples and determinant witnesses in exact arithmetic. Run \texttt{./check.sh} for both checks.
+
+\section*{AI Usage Declaration}
+I used GPT-6.3 Astra (OpenAI) for literature search, proof development and checking, drafting and editing, and preparation of the finite verification code.
+
+\begin{thebibliography}{5}
+\bibitem{RV04}
+L. Rademacher and S. Vempala,
+\emph{Testing geometric convexity},
+FSTTCS 2004, Lecture Notes in Comput. Sci. \textbf{3328}, Springer, pp.~469--480.
+\href{https://doi.org/10.1007/978-3-540-30538-5_39}{doi:10.1007/978-3-540-30538-5\_39}.
+\bibitem{AIM07}
+American Institute of Mathematics, \emph{Algorithmic Convex Geometry: Open Problems}, workshop, November 5--9, 2007, Problem~2.
+\href{https://aimath.org/WWN/convexgeometry/convexgeometry.pdf}{Workshop problem list}.
+\bibitem{BB20}
+E. Blais and A. Bommireddi,
+\emph{On testing and robust characterizations of convexity},
+APPROX/RANDOM 2020, Leibniz Int. Proc. Inform. \textbf{176}, 18:1--18:15.
+\href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2020.18}{Publisher's record}.
+\bibitem{CFSS17}
+X. Chen, A. Freilich, R. A. Servedio, and T. Sun,
+\emph{Sample-based high-dimensional convexity testing},
+APPROX/RANDOM 2017, Leibniz Int. Proc. Inform. \textbf{81}, 37:1--37:20.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2017.37}{doi:10.4230/LIPIcs.APPROX-RANDOM.2017.37}.
+\bibitem{Ulam}
+Ulam.ai, \emph{UnsolvedMath}, research record AIM-CONVEX\_GEOMETRY-0021, AIM v1.4 research audit.
+\href{https://huggingface.co/datasets/ulamai/UnsolvedMath/blob/main/research_results.json}{Public research records}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CentralPlane.centralGramMargin' depends on axioms: [propext, Quot.sound]
+'CentralPlane.intervalHalfLoss' depends on axioms: [propext, Quot.sound]
+'CentralPlane.fiberThirdFromSquare' depends on axioms: [propext, Quot.sound]
+'CentralPlane.radiusGivesFiberThird' depends on axioms: [propext, Quot.sound]
+'CentralPlane.badPlaneBound' does not depend on any axioms
+'CentralPlane.sharperBadPlaneBound' does not depend on any axioms
+'CentralPlane.fiberDistanceBound' does not depend on any axioms
+'CentralPlane.volumeRatioReduction' does not depend on any axioms
+'CentralPlane.dimension500' does not depend on any axioms
